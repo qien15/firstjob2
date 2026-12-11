@@ -198,6 +198,12 @@ await act(
   { id: cid, text: "Staff can update assigned records" },
   "staff",
 );
+await act("followup.add", {
+  id: cid, note: "Candidate confirmed interview", date: "2026-12-03", next: "Review interview feedback",
+}, "staff");
+const ownerView = (await call("workspace?id=owner")).workspace;
+assert.equal(ownerView.candidates.find(candidate => candidate.id === cid).summary, "Staff can update assigned records");
+assert.equal(ownerView.tasks.length, 2);
 await act("task.toggle", { id: w.tasks[0].id, done: true });
 assert.equal(w.tasks[0].done, true);
 await act("member.update", { id: "staff", role: "Recruiter", active: false });
